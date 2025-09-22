@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Jardín Amarillo</title>
+  <style>
+    body {
+      margin: 0;
+      background: radial-gradient(circle at center, #fffde7, #ffe082);
+      font-family: 'Segoe UI', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+    }
+
+    h1 {
+      color: #a67c00;
+      margin: 4vh 0 2vh;
+      text-align: center;
+      text-shadow: 1px 1px 2px #fff;
+      font-size: clamp(1.5rem, 4vw, 2.5rem);
+    }
+
+    .jardin {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 4vw;
+      padding: 4vw;
+      width: 95%;
+      max-width: 1200px;
+    }
+
+    .flor {
+      position: relative;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .corola {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1/1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .petalo {
+      position: absolute;
+      width: 40%;
+      height: 70%;
+      background: #ffeb3b;
+      border-radius: 50% 50% 0 0;
+      transform-origin: bottom center;
+      opacity: 0;
+      transform: scale(0.2) rotate(0deg);
+      transition: all 1.2s ease;
+    }
+
+    .petalo.visible {
+      opacity: 1;
+      transform: scale(1) rotate(var(--rotacion));
+    }
+
+    .tallo {
+      width: 5%;
+      height: 120px;
+      background: #4caf50;
+      margin-top: -10px;
+      border-radius: 5px;
+      position: relative;
+      min-height: 60px;
+    }
+
+    .hoja {
+      position: absolute;
+      width: 40%;
+      height: 20%;
+      background: #81c784;
+      border-radius: 20px 0;
+      top: 30%;
+      opacity: 0;
+      transition: all 1s ease;
+    }
+
+    .hoja.derecha {
+      right: -35%;
+      transform: rotate(-30deg);
+    }
+
+    .hoja.izquierda {
+      left: -35%;
+      transform: rotate(30deg);
+    }
+
+    .hoja.visible {
+      opacity: 1;
+    }
+
+    button {
+      margin: 2vh;
+      padding: 1vh 2vw;
+      background-color: #ffcc00;
+      border: none;
+      border-radius: 0.5rem;
+      font-weight: bold;
+      cursor: pointer;
+      color: #333;
+      box-shadow: 0 0.5vh 1vh rgba(0,0,0,0.2);
+      font-size: clamp(0.9rem, 1.5vw, 1.2rem);
+    }
+
+    @media(max-width: 500px){
+      .tallo { height: 80px; }
+      .petalo { width: 45%; height: 65%; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Con Cariño para vos manita espero que la hayas pasado muy bien espero contar con tu amistad siempre 🌻</h1>
+  <div class="jardin" id="jardin"></div>
+  <button onclick="crearJardin()">Haz florecer</button>
+
+  <script>
+    function crearFlor(delayOffset = 0) {
+      const flor = document.createElement('div');
+      flor.className = 'flor';
+
+      const corola = document.createElement('div');
+      corola.className = 'corola';
+
+      for (let i = 0; i < 8; i++) {
+        const petalo = document.createElement('div');
+        petalo.className = 'petalo';
+        petalo.style.setProperty('--rotacion', `${i * 45}deg`);
+        petalo.style.transform = `rotate(${i * 45}deg) scale(0.2)`;
+        corola.appendChild(petalo);
+
+        setTimeout(() => {
+          petalo.classList.add('visible');
+        }, delayOffset + i * 300);
+      }
+
+      flor.appendChild(corola);
+
+      const tallo = document.createElement('div');
+      tallo.className = 'tallo';
+
+      const hoja1 = document.createElement('div');
+      hoja1.className = 'hoja izquierda';
+      const hoja2 = document.createElement('div');
+      hoja2.className = 'hoja derecha';
+
+      tallo.appendChild(hoja1);
+      tallo.appendChild(hoja2);
+      flor.appendChild(tallo);
+
+      setTimeout(() => {
+        hoja1.classList.add('visible');
+        hoja2.classList.add('visible');
+      }, delayOffset + 9 * 300);
+
+      return flor;
+    }
+
+    function crearJardin() {
+      const jardin = document.getElementById('jardin');
+      jardin.innerHTML = '';
+      for (let i = 0; i < 12; i++) {
+        const flor = crearFlor(i * 200);
+        jardin.appendChild(flor);
+      }
+    }
+
+    window.onload = crearJardin;
+  </script>
+</body>
+</html>
